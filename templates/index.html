@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="hero-section text-center text-white">
+    <div class="hero-content">
+        <h1 class="display-3">Style Meets Sustainability</h1>
+        <p class="lead">Discover unique, pre-loved fashion at unbeatable prices. Join the thrift revolution.</p>
+        <a href="#products" class="btn btn-primary btn-lg">Shop Now</a>
+    </div>
+</div>
+
+<div class="container mt-5" id="products">
+    <h2 class="text-center section-heading mb-4">
+        {% if category %}
+            Showing: {{ category }} Wear
+        {% else %}
+            Featured Products
+        {% endif %}
+    </h2>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4">
+            <div class="card product-card mb-4">
+                <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text"><strong>Price:</strong> ₹{{ "%.2f"|format(product.price) }}</p>
+                    <p class="card-text"><strong>Rating:</strong> {{ "%.1f"|format(product.rating) }}/5.0</p>
+                    <a href="/product/{{ product.id }}" class="btn btn-outline-primary w-100">More Details</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col text-center">
+            <p>No products found in this category.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

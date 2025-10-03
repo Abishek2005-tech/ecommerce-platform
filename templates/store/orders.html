@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<h1>Your Orders</h1>
+<hr>
+{% if orders %}
+<div class="accordion" id="ordersAccordion">
+    {% for order in orders %}
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="heading{{ order.id }}">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ order.id }}">
+                Order #{{ order.id }} - Placed on {{ order.order_date.strftime('%d %B, %Y') }}
+                <span class="ms-auto me-2">Total: ₹{{ "%.2f"|format(order.total_amount) }}</span>
+            </button>
+        </h2>
+        <div id="collapse{{ order.id }}" class="accordion-collapse collapse" data-bs-parent="#ordersAccordion">
+            <div class="accordion-body">
+                <p><strong>Status:</strong> {{ order.status }}</p>
+                <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+                <p><strong>Transaction ID:</strong> {{ order.transaction_id }}</p>
+                <a href="/download_bill/{{ order.id }}" class="btn btn-sm btn-outline-primary">Download Bill</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <h3>You have no past orders.</h3>
+    <a href="/" class="btn btn-primary">Start Shopping</a>
+</div>
+{% endif %}
+{% endblock %}

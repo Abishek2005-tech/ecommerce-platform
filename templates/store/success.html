@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="text-center py-5">
+    <h1 class="display-3 text-success">Order Placed Successfully!</h1>
+    <p class="lead"><strong>Thank you for your purchase.</strong> Your order is being processed.</p>
+    <hr>
+    <p>You can view your order details and download the bill in the "Your Orders" section.</p>
+    <div class="mt-4">
+        <a class="btn btn-primary" href="/orders" role="button">Go to Your Orders</a>
+        <a class="btn btn-outline-primary" href="/download_bill/{{ order_id }}" role="button">Download Bill</a>
+    </div>
+</div>
+{% endblock %}
